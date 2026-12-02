@@ -143,8 +143,8 @@ function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.words)
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=id=>document.getElementById(id);
 const st=id=>S.words[id]||(S.words[id]={seen:0,ok:0,ko:0,streak:0});
-const mastered=id=>{const w=S.words[id];return w&&w.streak>=2};
-function status(id){const w=S.words[id];if(!w||!w.seen)return 'new';if(w.streak>=2)return 'done';if(w.ko>w.ok||w.ko>=2&&w.streak===0)return 'hard';return 'learn'}
+const mastered=id=>{const w=S.words[id];return w&&w.streak>=3};
+function status(id){const w=S.words[id];if(!w||!w.seen)return 'new';if(w.streak>=3)return 'done';if(w.ko>w.ok||w.ko>=2&&w.streak===0)return 'hard';return 'learn'}
 const COL={new:'#6b7099',learn:'#ffc94d',hard:'#ff5d73',done:'#2ee59d'};
 const lvlOf=xp=>Math.min(LEVELS.length-1,Math.floor(Math.sqrt(xp/60)));
 const lvlStart=l=>l*l*60;
